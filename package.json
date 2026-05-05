@@ -1,0 +1,73 @@
+{
+    "name": "shopify-bff-starter",
+    "version": "0.1.0",
+    "type": "module",
+    "description": "Fastify + Clean Architecture BFF starter for Shopify Storefront/Admin integrations",
+    "main": "dist/server.js",
+    "engines": {
+        "node": ">=22.11.0"
+    },
+    "imports": {
+        "#config/*": {
+            "development": "./src/config/*",
+            "default": "./dist/config/*"
+        },
+        "#infrastructure/*": {
+            "development": "./src/infrastructure/*",
+            "default": "./dist/infrastructure/*"
+        },
+        "#modules/*": {
+            "development": "./src/modules/*",
+            "default": "./dist/modules/*"
+        },
+        "#shared/*": {
+            "development": "./src/shared/*",
+            "default": "./dist/shared/*"
+        },
+        "#container/*": {
+            "development": "./src/container/*",
+            "default": "./dist/container/*"
+        }
+    },
+    "scripts": {
+        "init": "bash scripts/bootstrap.sh",
+        "bootstrap": "bash scripts/bootstrap.sh",
+        "dev": "tsx watch --conditions=development src/server.ts",
+        "build": "tsc",
+        "start": "node dist/server.js",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint src/",
+        "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\"",
+        "test": "vitest run"
+    },
+    "dependencies": {
+        "@fastify/awilix": "^8.2.0",
+        "@fastify/cors": "^11.2.0",
+        "@fastify/helmet": "^13.0.2",
+        "@fastify/rate-limit": "^10.3.0",
+        "@fastify/redis": "^7.2.0",
+        "@fastify/sensible": "^6.0.4",
+        "@fastify/swagger": "^9.7.0",
+        "@fastify/swagger-ui": "^5.2.6",
+        "@fastify/under-pressure": "^9.0.3",
+        "@shopify/admin-api-client": "^1.1.2",
+        "@shopify/storefront-api-client": "^1.0.10",
+        "awilix": "^13.0.3",
+        "dotenv": "^17.4.2",
+        "fastify": "^5.8.5",
+        "fastify-type-provider-zod": "^6.1.0",
+        "graphql-tag": "^2.12.6",
+        "zod": "^4.4.3"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@types/node": "^25.6.0",
+        "eslint": "^10.3.0",
+        "pino-pretty": "^13.1.3",
+        "prettier": "^3.8.3",
+        "tsx": "^4.21.0",
+        "typescript": "^6.0.3",
+        "typescript-eslint": "^8.59.2",
+        "vitest": "^4.1.5"
+    }
+}
