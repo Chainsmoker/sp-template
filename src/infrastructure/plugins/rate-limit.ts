@@ -6,7 +6,6 @@ export async function registerRateLimit(app: FastifyInstance): Promise<void> {
 	await app.register(rateLimit, {
 		max: appConfig.rateLimit.max,
 		timeWindow: appConfig.rateLimit.timeWindow,
-		// Use Redis store only when available, otherwise in-memory (default)
 		...(appConfig.redis.enabled && app.redis ? { redis: app.redis } : {}),
 		nameSpace: 'rl:',
 		addHeadersOnExceeding: {

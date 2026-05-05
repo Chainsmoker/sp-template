@@ -1,5 +1,6 @@
 import { env } from '#config/env.js';
 import { buildApp } from './app.js';
+// <generator:server-pre-init>
 
 async function main() {
 	const app = await buildApp();

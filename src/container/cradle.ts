@@ -1,3 +1,4 @@
+import type { FastifyBaseLogger } from 'fastify';
 import type { CacheService } from '#shared/cache/cache.service.js';
 import type { StorefrontClient } from '#infrastructure/shopify/storefront.client.js';
 import type { AdminClient } from '#infrastructure/shopify/admin.client.js';
@@ -9,6 +10,7 @@ import type { HealthController } from '#modules/health/presentation/health.contr
 declare module '@fastify/awilix' {
 	interface Cradle {
 		// Infrastructure
+		log: FastifyBaseLogger;
 		cacheService: CacheService;
 		storefrontClient: StorefrontClient;
 		adminClient?: AdminClient;

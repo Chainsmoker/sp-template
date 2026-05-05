@@ -51,6 +51,7 @@ export async function buildApp() {
 
 	// Global error handler
 	setGlobalErrorHandler(app);
+	// <generator:app-post-error-handler>
 
 	// Routes
 	await app.register(healthRoutes);

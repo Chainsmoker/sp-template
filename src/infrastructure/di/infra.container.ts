@@ -1,6 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import { diContainer } from '@fastify/awilix';
-import { asClass, asFunction } from 'awilix';
+import { asClass, asFunction, asValue } from 'awilix';
 import { appConfig } from '#config/app.js';
 import { CacheService } from '#shared/cache/cache.service.js';
 import { MemoryCacheAdapter } from '#shared/cache/adapters/memory.adapter.js';
@@ -9,9 +9,11 @@ import { HealthCheckRegistry } from '#shared/health/health-check.js';
 import { StorefrontClient } from '#infrastructure/shopify/storefront.client.js';
 import { AdminClient } from '#infrastructure/shopify/admin.client.js';
 import { shopifyConfig } from '#config/shopify.js';
+// <generator:infra-imports>
 
 export function registerInfraContainer(app: FastifyInstance): void {
 	diContainer.register({
+		log: asValue(app.log),
 		cacheService: asFunction(() => {
 			const useRedis = appConfig.redis.enabled && !!app.redis;
 			const adapter = useRedis
@@ -27,5 +29,6 @@ export function registerInfraContainer(app: FastifyInstance): void {
 					adminClient: asFunction(() => new AdminClient(shopifyConfig)).singleton(),
 				}
 			: {}),
+		// <generator:infra-registrations>
 	});
 }

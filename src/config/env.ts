@@ -20,6 +20,8 @@ const envSchema = z.object({
 	// Security
 	TRUSTED_PROXIES: z.string().default('loopback'),
 	API_KEY: z.string().optional(),
+
+	// <generator:env-fields>
 });
 
 export const env = envSchema.parse(process.env);
